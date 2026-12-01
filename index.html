@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mateus Boche · Portfólio</title>
+<meta name="description" content="Mateus Boche, desenvolvedor full stack (Java, Spring Boot, Angular, JavaScript). Projetos: Loja MOON, Donate e Health Training.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: direto, confiante, de quem já colocou sistema no ar.
+   IDEA: o histórico de commits de um repositório: cada projeto é um branch que sai da main e volta.
+   PICTURE: um grafo de branches colorido no topo; maquetes de tela desenhadas em CSS nos projetos.
+   COLOUR and TYPE: branco e tinta quase preta, campo cobalto, cada projeto com a cor do seu mundo. Schibsted Grotesk + Inter.
+   LAYOUT: topo em duas colunas (texto e grafo), projetos em faixas largas alternadas, habilidades, formação, contato. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#12141b);--ink:light-dark(#15161c,#eceef4);--soft:light-dark(#575a66,#a6aaba);
+--line:light-dark(#e4e5ea,#2a2d39);--panel:light-dark(#f3f4f7,#1b1e28);
+--blue:#2442d6;--blue-ink:light-dark(#2442d6,#8ea0ff);
+--moon:#7a5240;--donate:#d9577f;--ferr:#d9771a;--health:#16917e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Schibsted Grotesk",Inter,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,96px) max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{font:800 18px "Schibsted Grotesk",sans-serif;text-decoration:none;margin-right:auto}
+nav a:not(.logo){text-decoration:none;color:var(--soft);font-weight:500;font-size:15px;padding:8px 2px}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+:focus-visible{outline:3px solid var(--blue-ink);outline-offset:3px;border-radius:4px}
+
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,64px);letter-spacing:-.02em}
+.role{font:700 clamp(19px,2.2vw,24px)/1.3 "Schibsted Grotesk",sans-serif;color:var(--blue-ink);margin:14px 0 20px}
+.hero p{max-width:34em;color:var(--soft);font-size:17px;margin:0 0 28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--ink);font-size:15px;background:none;color:var(--ink);cursor:pointer;font-family:inherit}
+.btn.main{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn svg{width:18px;height:18px}
+.graph{background:var(--panel);border-radius:20px;padding:clamp(12px,2vw,24px)}
+.graph svg{display:block;width:100%;height:auto}
+.graph text{font:600 15px Inter,sans-serif;fill:var(--ink)}
+.graph .yr{font-weight:500;fill:var(--soft);font-size:13px}
+.pulse{animation:p 2.2s ease-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes p{0%{opacity:.6;transform:scale(1)}100%{opacity:0;transform:scale(3)}}
+@media (prefers-reduced-motion:reduce){.pulse{animation:none;opacity:0}html{scroll-behavior:auto}}
+
+/* projetos */
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,48px)}
+.sec-h h2{font-size:clamp(32px,4.4vw,48px)}
+.sec-h p{color:var(--soft);margin:0;max-width:32em}
+.proj{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(24px,4vw,48px);border-radius:24px;margin-bottom:28px;background:color-mix(in srgb,var(--c) 9%,var(--bg))}
+.proj.flip .shot{order:-1}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--bg);background:var(--c);padding:4px 12px;border-radius:999px;margin-bottom:14px}
+.proj h3{font-size:clamp(28px,3.4vw,40px);margin-bottom:12px}
+.proj .lead{font-size:17px;margin:0 0 18px;max-width:36em}
+.proj ul{margin:0 0 20px;padding-left:20px;display:grid;gap:6px}
+.proj li::marker{color:var(--c)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;padding:0;list-style:none}
+.chips span{font-size:13px;font-weight:600;padding:5px 12px;border-radius:8px;background:var(--bg);border:1px solid var(--line)}
+.links{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.links .btn{border-color:var(--c);min-height:44px}
+.links .btn.main{background:var(--c);border-color:var(--c)}
+.note{font-size:14px;color:var(--soft)}
+.small{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.small .proj{display:block;margin:0}
+
+/* maquetes */
+.shot{display:flex;justify-content:center}
+.phone{width:min(260px,100%);aspect-ratio:9/18;background:#fff;border:10px solid #1c1c22;border-radius:36px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 60px -30px rgba(60,30,20,.5);color:#2b1d16;font-size:11px}
+.phone .top{background:#f3e9e1;padding:14px 12px 10px;text-align:center;font:800 18px "Schibsted Grotesk",sans-serif;letter-spacing:.2em;color:var(--moon)}
+.phone .strip{background:var(--moon);color:#fff;text-align:center;padding:5px;font-size:10px}
+.phone .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px;flex:1}
+.phone .it{display:flex;flex-direction:column;gap:3px}
+.phone .ph{flex:1;border-radius:8px;min-height:60px;position:relative}
+.phone .ph b{position:absolute;left:6px;top:6px;background:#fff;border-radius:4px;padding:1px 5px;font-size:9px}
+.phone .bag{margin:0 10px 10px;background:#25a35a;color:#fff;border-radius:10px;padding:9px;text-align:center;font-weight:600}
+.map{width:100%;max-width:420px;aspect-ratio:4/3.3;border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -30px rgba(120,30,60,.45);position:relative}
+.map svg{width:100%;height:100%;display:block}
+.map .card{position:absolute;left:12px;right:12px;bottom:12px;background:#fff;border-radius:12px;padding:10px 14px;box-shadow:0 6px 20px rgba(0,0,0,.15);color:#2a1a20;font-size:13px}
+.map .card b{display:block;font-size:14px}
+.cap{font-size:13px;color:var(--soft);margin-top:10px;text-align:center}
+.shotcol{display:flex;flex-direction:column;align-items:center}
+
+/* habilidades */
+.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.sk h3{font-size:20px;margin-bottom:12px;padding-bottom:10px;border-bottom:3px solid var(--blue)}
+.sk p{margin:0;color:var(--soft)}
+.edu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.edu h3{font-size:22px;margin-bottom:6px}
+.edu p{margin:0;color:var(--soft)}
+
+/* contato */
+.contact{background:var(--blue);color:#fff}
+.contact h2{font-size:clamp(34px,5vw,56px);margin-bottom:16px}
+.contact p{max-width:34em;font-size:18px;opacity:.9;margin:0 0 28px}
+.contact .btn{border-color:#fff;color:#fff}
+.contact .btn.main{background:#fff;color:var(--blue)}
+.mail{font:700 clamp(20px,3vw,28px) "Schibsted Grotesk",sans-serif;margin-bottom:24px;word-break:break-all}
+footer{padding:24px max(5vw,16px);color:var(--soft);font-size:14px;text-align:center}
+
+@media (max-width:900px){.skills{grid-template-columns:repeat(2,minmax(0,1fr))}.small{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.hero .wrap,.proj,.edu{grid-template-columns:minmax(0,1fr)}.proj.flip .shot{order:0}.shot{order:-1}}
+@media (max-width:600px){.skills{grid-template-columns:minmax(0,1fr)}nav .wrap{gap:12px}nav a:not(.logo){font-size:14px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#topo">Mateus Boche</a>
+  <a href="#projetos">Projetos</a>
+  <a href="#habilidades">Habilidades</a>
+  <a href="#contato">Contato</a>
+</div></nav>
+
+<header class="band hero" id="topo"><div class="wrap">
+  <div>
+    <h1>Mateus Boche</h1>
+    <div class="role">Desenvolvedor Full Stack · Java &amp; Angular</div>
+    <p>Formado em Sistemas de Informação pela FAI, em Santa Rita do Sapucaí (MG). Tenho experiência com Java, Spring Boot e Angular, e hoje desenvolvo e mantenho, como freelancer, o catálogo online e o painel de vendas de uma loja de moda feminina, do estoque ao pedido pelo WhatsApp.</p>
+    <div class="btns">
+      <a class="btn main" href="#projetos">Ver projetos</a>
+      <a class="btn" href="https://github.com/MateusBoche" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+        GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/mateus-boche-916969276/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+        LinkedIn</a>
+    </div>
+  </div>
+  <div class="graph" role="img" aria-label="Linha do tempo dos projetos em forma de grafo de branches: Health Training em 2024, Donate em 2025 e Loja MOON, em andamento desde 2026.">
+    <svg id="g" viewBox="0 0 520 400"></svg>
+  </div>
+</div></header>
+
+<main>
+<section class="band" id="projetos"><div class="wrap">
+  <div class="sec-h">
+    <h2>Projetos</h2>
+    <p>Um sistema em produção, um TCC e um projeto de faculdade com front-end e back-end completos.</p>
+  </div>
+
+  <article class="proj" style="--c:var(--moon)">
+    <div>
+      <span class="tag">Em produção</span>
+      <h3>Loja MOON</h3>
+      <p class="lead">Catálogo online de moda feminina com pedido pelo WhatsApp e um painel completo para a loja gerenciar peças, estoque e vendas. Usado no dia a dia por uma loja real.</p>
+      <p class="lead">Comecei em 2024 com uma vitrine simples em HTML, uma página para cada peça. Em 2026 reescrevi do zero como um sistema completo, com banco de dados, painel e testes.</p>
+      <ul>
+        <li>Estoque por cor e tamanho, com reserva automática de 12h quando a cliente faz o pedido</li>
+        <li>Painel administrativo: confirmar venda, cancelar, cadastrar peças com fotos e ver o resumo do mês</li>
+        <li>"Mala Delivery": a cliente recebe as peças em casa, prova e paga só o que ficar</li>
+        <li>Sugestões "Combine com", desconto no PIX, frete grátis configurável e lista de espera de peças esgotadas</li>
+        <li>Segurança: Content Security Policy, escape de HTML e regras de acesso do Firebase testadas</li>
+        <li>29 arquivos de testes unitários e de integração (Vitest + emulador do Firebase) e testes E2E com Cypress</li>
+      </ul>
+      <div class="chips"><span>JavaScript</span><span>Vite</span><span>Tailwind CSS</span><span>Firebase Realtime DB</span><span>Firebase Auth</span><span>Cloudinary</span><span>Netlify</span><span>Vitest</span><span>Cypress</span></div>
+      <div class="links">
+        <a class="btn main" href="https://moon-lojafeminina.netlify.app/" target="_blank" rel="noopener">Ver loja no ar</a>
+        <span class="note">Código privado (projeto de cliente). Posso mostrar em entrevista.</span>
+      </div>
+    </div>
+    <div class="shot shotcol">
+      <div class="phone" aria-hidden="true">
+        <div class="top">MOON</div>
+        <div class="strip">Frete grátis a partir de R$ 199</div>
+        <div class="grid" id="ph"></div>
+        <div class="bag">Sacolinha · Pedir pelo WhatsApp</div>
+      </div>
+      <div class="cap">Ilustração da vitrine</div>
+    </div>
+  </article>
+
+  <article class="proj flip" style="--c:var(--donate)">
+    <div>
+      <span class="tag">TCC · 2025</span>
+      <h3>Donate</h3>
+      <p class="lead">Sistema web para apoiar a doação de leite materno, conectando doadoras, famílias que precisam e as instituições que mantêm bancos de leite e postos de coleta.</p>
+      <ul>
+        <li>Cadastro de usuários e autenticação com JWT</li>
+        <li>Mapa dos postos de coleta e bancos de leite mais próximos</li>
+        <li>Orientações sobre armazenamento seguro e campanhas educativas</li>
+        <li>Painel para as instituições acompanharem as doações</li>
+        <li>Documentação completa: requisitos, modelo de dados, casos de teste e modelo de negócio</li>
+      </ul>
+      <div class="chips"><span>Angular 19</span><span>TypeScript</span><span>Spring Boot 3.5</span><span>Java 17</span><span>Spring Security + JWT</span><span>PostgreSQL</span><span>Leaflet</span><span>Docker</span></div>
+      <div class="links">
+        <a class="btn main" href="https://github.com/LucasReisSeverini/PFC-DONATE" target="_blank" rel="noopener">Ver repositório</a>
+        <span class="note">Feito em trio com Dilton Silva e Lucas Severini. Aprovado pela banca em dezembro de 2025.</span>
+      </div>
+    </div>
+    <div class="shot shotcol">
+      <div class="map" aria-hidden="true">
+        <svg viewBox="0 0 400 330">
+          <rect width="400" height="330" fill="#fbeff3"/>
+          <path d="M0 210 C90 190 140 240 230 215 S360 160 400 175 V330 H0Z" fill="#e7f3ec"/>
+          <path d="M-10 120 L410 80 M120 -10 L170 340 M260 -10 L300 340 M-10 260 L410 230" stroke="#fff" stroke-width="12" fill="none"/>
+          <path d="M-10 120 L410 80 M120 -10 L170 340 M260 -10 L300 340 M-10 260 L410 230" stroke="#f1d4de" stroke-width="2" fill="none"/>
+          <g fill="#d9577f"><path d="M145 110c0-14 22-14 22 0 0 10-11 22-11 22s-11-12-11-22Z"/><path d="M283 70c0-14 22-14 22 0 0 10-11 22-11 22s-11-12-11-22Z"/><path d="M70 175c0-14 22-14 22 0 0 10-11 22-11 22s-11-12-11-22Z"/></g>
+          <circle cx="210" cy="160" r="22" fill="#2442d6" opacity=".15"/><circle cx="210" cy="160" r="8" fill="#2442d6" stroke="#fff" stroke-width="3"/>
+        </svg>
+        <div class="card"><b>Banco de Leite Humano</b>Posto mais próximo · 1,2 km</div>
+      </div>
+      <div class="cap">Ilustração da busca por postos de coleta</div>
+    </div>
+  </article>
+
+  <div class="small">
+    <article class="proj" style="--c:var(--health)">
+      <span class="tag">Projeto interdisciplinar · 2024</span>
+      <h3>Health Training</h3>
+      <p class="lead">Jogo de perguntas sobre saúde com pontuação e ranking dos melhores jogadores.</p>
+      <ul>
+        <li>Autenticação com JWT e recuperação de senha</li>
+        <li>Perguntas por categoria e ranking de pontos</li>
+        <li>Camada DAO com implementações para PostgreSQL, H2 e dados falsos para testes</li>
+      </ul>
+      <div class="chips"><span>Angular</span><span>Spring Boot</span><span>Spring Security</span><span>PostgreSQL</span><span>H2</span></div>
+      <div class="links">
+        <a class="btn main" href="https://github.com/MateusBoche/HealthTraining_beckend" target="_blank" rel="noopener">Back-end</a>
+        <a class="btn" href="https://github.com/MateusBoche/HealthTraining" target="_blank" rel="noopener">Front-end</a>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<section class="band" id="habilidades" style="background:var(--panel)"><div class="wrap">
+  <div class="sec-h"><h2>Habilidades</h2></div>
+  <div class="skills">
+    <div class="sk"><h3>Back-end</h3><p>Java, Spring Boot, Spring Security, JWT, APIs REST, JPA e JDBC</p></div>
+    <div class="sk"><h3>Front-end</h3><p>Angular, TypeScript, JavaScript, HTML, CSS, Tailwind, Bootstrap e Angular Material</p></div>
+    <div class="sk"><h3>Dados e nuvem</h3><p>PostgreSQL, H2, Firebase (Realtime Database e Auth), Cloudinary, Netlify e Docker</p></div>
+    <div class="sk"><h3>Qualidade e mobile</h3><p>Vitest, Cypress (com Page Objects), testes de regras no emulador do Firebase e apps em Flutter</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="formacao"><div class="wrap edu">
+  <div><h2 style="font-size:clamp(32px,4.4vw,48px)">Formação</h2></div>
+  <div style="display:grid;gap:28px">
+    <div>
+    <h3>Pós-graduação em Estrutura e Gestão de Redes</h3>
+    <p>Em fase final: faltam as duas últimas disciplinas.</p>
+    </div>
+    <div>
+    <h3>Sistemas de Informação</h3>
+    <p>FAI – Centro de Ensino Superior em Gestão, Tecnologia e Educação, Santa Rita do Sapucaí (MG). Trabalho de conclusão: Donate, aprovado em dezembro de 2025.</p>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<section class="band contact" id="contato"><div class="wrap">
+  <h2>Vamos conversar</h2>
+  <p>Estou aberto a vagas de desenvolvimento e a projetos freelance. O jeito mais rápido de falar comigo é por e-mail ou pelo LinkedIn.</p>
+  <div class="mail">mateusboche@gmail.com</div>
+  <div class="btns">
+    <button class="btn main" id="copy" type="button">Copiar e-mail</button>
+    <a class="btn" href="mailto:mateusboche@gmail.com">Enviar e-mail</a>
+    <a class="btn" href="https://www.linkedin.com/in/mateus-boche-916969276/" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn" href="https://github.com/MateusBoche" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</div></section>
+<footer>© 2026 Mateus Boche</footer>
+
+<script>{
+const main=360,rows=[
+ {n:'loja-moon',c:'#7a5240',y:90,a:350,b:500,open:true},
+ {n:'donate · tcc',c:'#d9577f',y:180,a:200,b:330},
+ {n:'health-training',c:'#16917e',y:270,a:70,b:180}];
+const yrs=[[60,'2024'],[200,'2025'],[340,'2026']];
+let s=`<line x1="20" y1="${main}" x2="505" y2="${main}" stroke="currentColor" stroke-width="4" stroke-linecap="round" style="color:var(--soft)"/>`;
+s+=yrs.map(([x,t])=>`<circle cx="${x}" cy="${main}" r="6" fill="var(--panel)" stroke="var(--soft)" stroke-width="3"/><text class="yr" x="${x}" y="${main+28}" text-anchor="middle">${t}</text>`).join('');
+s+=`<text class="yr" x="505" y="${main-14}" text-anchor="end">main</text>`;
+s+=rows.map(r=>{
+ const up=`M${r.a} ${main} C${r.a} ${r.y+30} ${r.a} ${r.y} ${r.a+28} ${r.y}`;
+ const end=r.open?`L${r.b} ${r.y}`:`L${r.b-28} ${r.y} C${r.b} ${r.y} ${r.b} ${r.y+30} ${r.b} ${main}`;
+ const xs=[];for(let x=r.a+50;x<(r.open?r.b-10:r.b-30);x+=34)xs.push(x);
+ return `<path d="${up} ${end}" fill="none" stroke="${r.c}" stroke-width="5" stroke-linecap="round"/>`+
+  xs.map(x=>`<circle cx="${x}" cy="${r.y}" r="6" fill="var(--panel)" stroke="${r.c}" stroke-width="3.5"/>`).join('')+
+  `<text x="${r.a+30}" y="${r.y-16}">${r.n}</text>`+
+  (r.open?`<circle class="pulse" cx="${r.b}" cy="${r.y}" r="8" fill="${r.c}"/><circle cx="${r.b}" cy="${r.y}" r="8" fill="${r.c}"/>`:'');
+}).join('');
+document.getElementById('g').innerHTML=s;
+
+const items=[['#c9a18c','Novo'],['#2b2b30',''],['#e9c9c0',''],['#8a9a7b','Reservada']];
+document.getElementById('ph').innerHTML=items.map(([c,b])=>`<div class="it"><div class="ph" style="background:${c}">${b?`<b>${b}</b>`:''}</div><span>Vestido midi</span><strong>R$ 129,90</strong></div>`).join('');
+
+const btn=document.getElementById('copy');
+btn.addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText('mateusboche@gmail.com');btn.textContent='E-mail copiado'}
+ catch(e){btn.textContent='mateusboche@gmail.com'}
+ setTimeout(()=>btn.textContent='Copiar e-mail',2500);
+});
+}</script>
+</body>
+</html>
