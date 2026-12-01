@@ -91,6 +91,13 @@ nav a:hover,nav a:focus-visible{color:var(--ink)}
 .map svg{width:100%;height:100%;display:block}
 .map .card{position:absolute;left:12px;right:12px;bottom:12px;background:#fff;border-radius:12px;padding:10px 14px;box-shadow:0 6px 20px rgba(0,0,0,.15);color:#2a1a20;font-size:13px}
 .map .card b{display:block;font-size:14px}
+.board{width:100%;max-width:420px;aspect-ratio:4/3.3;border-radius:18px;overflow:hidden;background:#e6f4f0;box-shadow:0 30px 60px -30px rgba(10,80,70,.5);position:relative}
+.board svg{width:100%;height:100%;display:block}
+.qcard{position:absolute;left:50%;top:50%;transform:translate(-50%,-46%);width:72%;background:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,40,35,.25);color:#123;font-size:14px;line-height:1.35}
+.qcard small{display:block;color:#16917e;font-weight:600;font-size:12px;margin-bottom:6px}
+.qcard .vf{display:flex;gap:8px;margin-top:10px}
+.qcard i{font-style:normal;flex:1;text-align:center;padding:7px;border-radius:8px;font-weight:600;font-size:13px;background:#16917e;color:#fff}
+.qcard i+i{background:#fff;color:#16917e;border:2px solid #16917e}
 .cap{font-size:13px;color:var(--soft);margin-top:10px;text-align:center}
 .shotcol{display:flex;flex-direction:column;align-items:center}
 
@@ -149,7 +156,7 @@ footer{padding:24px max(5vw,16px);color:var(--soft);font-size:14px;text-align:ce
 <section class="band" id="projetos"><div class="wrap">
   <div class="sec-h">
     <h2>Projetos</h2>
-    <p>Um sistema em produção, um TCC e um projeto de faculdade com front-end e back-end completos.</p>
+    <p>Uma loja em produção usada todos os dias, um sistema para doação de leite materno e um jogo educativo para capacitar enfermeiros.</p>
   </div>
 
   <article class="proj" style="--c:var(--moon)">
@@ -217,23 +224,35 @@ footer{padding:24px max(5vw,16px);color:var(--soft);font-size:14px;text-align:ce
     </div>
   </article>
 
-  <div class="small">
-    <article class="proj" style="--c:var(--health)">
+  <article class="proj" style="--c:var(--health)">
+    <div>
       <span class="tag">Projeto interdisciplinar · 2024</span>
       <h3>Health Training</h3>
-      <p class="lead">Jogo de perguntas sobre saúde com pontuação e ranking dos melhores jogadores.</p>
+      <p class="lead">Jogo educativo que usa gamificação para capacitar enfermeiros na avaliação, prevenção e tratamento de feridas. Nasceu de uma necessidade real da Univás, parceira do projeto, de tornar o treinamento das equipes mais envolvente.</p>
       <ul>
-        <li>Autenticação com JWT e recuperação de senha</li>
-        <li>Perguntas por categoria e ranking de pontos</li>
-        <li>Camada DAO com implementações para PostgreSQL, H2 e dados falsos para testes</li>
+        <li>Tabuleiro digital: o jogador lança o dado, avança e responde a uma pergunta de verdadeiro ou falso em cada casa; se errar, fica onde está</li>
+        <li>Três fases: avaliação da ferida, tipo de tecido e limpeza, e prevenção e tratamento</li>
+        <li>Pontuação e ranking dos melhores jogadores para manter a motivação</li>
+        <li>Cadastro, login com JWT, perfil, troca e recuperação de senha</li>
+        <li>Back-end em camadas, com DAO e implementações para PostgreSQL, H2 e dados falsos para testes</li>
+        <li>Testes E2E com WebdriverIO e relatórios Allure</li>
+        <li>Documentação completa: requisitos, user stories, casos de uso, diagramas UML e modelo de dados</li>
       </ul>
-      <div class="chips"><span>Angular</span><span>Spring Boot</span><span>Spring Security</span><span>PostgreSQL</span><span>H2</span></div>
+      <div class="chips"><span>Angular</span><span>TypeScript</span><span>Spring Boot</span><span>Java</span><span>Spring Security + JWT</span><span>PostgreSQL</span><span>H2</span><span>WebdriverIO</span></div>
       <div class="links">
         <a class="btn main" href="https://github.com/MateusBoche/HealthTraining_beckend" target="_blank" rel="noopener">Back-end</a>
         <a class="btn" href="https://github.com/MateusBoche/HealthTraining" target="_blank" rel="noopener">Front-end</a>
+        <span class="note">Feito em equipe de quatro pessoas e apresentado na FAITEC 2024.</span>
       </div>
-    </article>
-  </div>
+    </div>
+    <div class="shot shotcol">
+      <div class="board" aria-hidden="true">
+        <svg viewBox="0 0 400 330" id="bd"></svg>
+        <div class="qcard"><small>Fase 1 · Avaliação da ferida</small><b>Feridas agudas costumam cicatrizar em até 3 semanas.</b><span class="vf"><i>Verdadeiro</i><i>Falso</i></span></div>
+      </div>
+      <div class="cap">Ilustração do tabuleiro</div>
+    </div>
+  </article>
 </div></section>
 
 <section class="band" id="habilidades" style="background:var(--panel)"><div class="wrap">
@@ -296,6 +315,15 @@ document.getElementById('g').innerHTML=s;
 
 const items=[['#c9a18c','Novo'],['#2b2b30',''],['#e9c9c0',''],['#8a9a7b','Reservada']];
 document.getElementById('ph').innerHTML=items.map(([c,b])=>`<div class="it"><div class="ph" style="background:${c}">${b?`<b>${b}</b>`:''}</div><span>Vestido midi</span><strong>R$ 129,90</strong></div>`).join('');
+
+const bd=document.getElementById('bd');
+{const pts=[];const cols=7;for(let r=0;r<4;r++)for(let c=0;c<cols;c++){const x=r%2?cols-1-c:c;pts.push([30+x*55,34+r*82])}
+const fill=['#16917e','#ffffff','#7cc9b9','#ffffff'];
+let b=`<path d="${pts.map((p,i)=>(i?'L':'M')+p[0]+' '+p[1]).join(' ')}" fill="none" stroke="#b9e0d6" stroke-width="10" stroke-linejoin="round"/>`;
+b+=pts.map((p,i)=>`<rect x="${p[0]-19}" y="${p[1]-19}" width="38" height="38" rx="9" fill="${fill[i%4]}" stroke="#16917e" stroke-width="2"/>`).join('');
+const t=pts[4];b+=`<circle cx="${t[0]}" cy="${t[1]-4}" r="11" fill="#d9577f" stroke="#fff" stroke-width="3"/>`;
+b+=`<g transform="translate(330 262) rotate(12)"><rect x="-24" y="-24" width="48" height="48" rx="10" fill="#fff" stroke="#123" stroke-width="2"/>${[[-11,-11],[11,-11],[0,0],[-11,11],[11,11]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4.5" fill="#123"/>`).join('')}</g>`;
+bd.innerHTML=b;}
 
 const tb=document.getElementById('tema');
 tb.addEventListener('click',()=>{const r=document.documentElement,n=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=n;try{localStorage.setItem('tema',n)}catch(e){}});
